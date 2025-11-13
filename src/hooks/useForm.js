@@ -1,0 +1,24 @@
+import { useState } from "react";
+
+export const useForm = (initialValues = {}) => {
+    const [values, setValues] = useState(initialValues);
+
+    const handleChange = (event) => {
+        const {name, value, type, checked} = event.target;
+        const newValue = type === "checkbox" ? checked : value;
+        setValues((prevValues) => ({
+        ...prevValues,
+        [name]: newValue
+        }));
+    };
+
+    const handleReset = () => {
+        setValues(initialValues)
+    };
+    return{
+        values,
+        setValues,
+        handleChange,
+        handleReset
+    };
+};
